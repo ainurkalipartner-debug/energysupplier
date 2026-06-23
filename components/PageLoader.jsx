@@ -3,10 +3,8 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { useLang } from "@/lib/i18n";
 
 export default function PageLoader() {
-  const { t } = useLang();
   const [done, setDone] = useState(false);
 
   useEffect(() => {
@@ -32,16 +30,9 @@ export default function PageLoader() {
               initial={{ opacity: 0, scale: 0.92, y: 6 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="relative h-28 w-28 mx-auto mb-6 animate-logo-pulse"
+              className="relative h-24 w-24 mx-auto mb-6 animate-logo-pulse rounded-2xl bg-white p-3"
             >
-              <Image
-                src="/logo.png"
-                alt="Energy Supplier"
-                fill
-                sizes="112px"
-                priority
-                className="object-contain"
-              />
+              <Image src="/logo-mark.png" alt="ELECTROCITY" fill sizes="96px" priority className="object-contain p-1" />
             </motion.div>
             <motion.div
               initial={{ opacity: 0, y: 8 }}
@@ -49,7 +40,7 @@ export default function PageLoader() {
               transition={{ delay: 0.25, duration: 0.6 }}
               className="display-mono text-cyan-400 mb-5"
             >
-              ENERGY SUPPLIER
+              ELECTROCITY
             </motion.div>
             <div className="relative w-64 h-px bg-white/10 overflow-hidden">
               <motion.div
@@ -59,7 +50,7 @@ export default function PageLoader() {
                 className="absolute inset-0 bg-gradient-to-r from-cyan-400 via-electric-400 to-electric-500 shadow-[0_0_24px_rgba(34,211,238,0.7)]"
               />
             </div>
-            <div className="display-mono mt-4 text-steel-500">{t.loader}</div>
+            <div className="display-mono mt-4 text-steel-500">ЗАГРУЗКА СИСТЕМЫ</div>
           </div>
         </motion.div>
       )}

@@ -4,3 +4,11 @@ out/
 .env*
 .DS_Store
 *.log
+
+# Source price list contains real wholesale/retail prices — never publish raw.
+*.xlsx
+# Design reference screenshot (competitor site, inspiration only — not our asset).
+design example.png
+# Raw source logo — derived public/logo-mark.png and public/logo-full.png are used by the app.
+new logo.png
+.tmp/

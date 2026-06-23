@@ -2,46 +2,24 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import {
-  ArrowUpRight,
-  MapPin,
-  Mail,
-  Phone,
-  Building2,
-  MessageCircle,
-  Clock,
-} from "lucide-react";
+import { ArrowUpRight, MapPin, Mail, Phone, Building2, MessageCircle, Clock } from "lucide-react";
 import SectionLabel from "@/components/SectionLabel";
 import GoogleMap from "@/components/GoogleMap";
-import { useLang } from "@/lib/i18n";
-import {
-  COMPANY,
-  TEL_HREF,
-  MAIL_HREF,
-  defaultWhatsappUrl,
-  formMessage,
-  whatsappUrl,
-} from "@/lib/whatsapp";
+import { COMPANY, TEL_HREF, MAIL_HREF, defaultWhatsappUrl, formMessage, whatsappUrl } from "@/lib/whatsapp";
 
-export default function Contact() {
-  const { t, lang } = useLang();
+export default function Contact({ index = "08 / 08", showLabel = true, prefillMessage = "" }) {
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(false);
   const [lastUrl, setLastUrl] = useState(null);
   const [errors, setErrors] = useState({});
 
-  const addressValue =
-    lang === "kz" ? COMPANY.addressKz : COMPANY.addressRu;
-
   const validate = (data) => {
     const e = {};
-    const req = t.contact.form.errors.required;
-    if (!data.name?.trim()) e.name = req;
-    if (!data.company?.trim()) e.company = req;
-    if (!data.email?.trim()) e.email = req;
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email))
-      e.email = t.contact.form.errors.email;
-    if (!data.message?.trim()) e.message = req;
+    if (!data.name?.trim()) e.name = "Обязательное поле";
+    if (!data.company?.trim()) e.company = "Обязательное поле";
+    if (!data.email?.trim()) e.email = "Обязательное поле";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) e.email = "Введите корректный email";
+    if (!data.message?.trim()) e.message = "Обязательное поле";
     return e;
   };
 
@@ -60,7 +38,7 @@ export default function Contact() {
     if (Object.keys(e).length > 0) return;
 
     setBusy(true);
-    const url = whatsappUrl(formMessage(lang, data));
+    const url = whatsappUrl(formMessage(data));
     setLastUrl(url);
     setTimeout(() => {
       window.open(url, "_blank", "noopener,noreferrer");
@@ -70,21 +48,19 @@ export default function Contact() {
   };
 
   return (
-    <section
-      id="contact"
-      className="section relative bg-graphite-800 noise overflow-hidden"
-    >
+    <section id="contact" className="section relative bg-graphite-800 noise overflow-hidden">
       <div className="absolute inset-0 bg-tech-grid opacity-25 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
       <div className="relative max-w-[1440px] mx-auto px-6 md:px-12">
-        <SectionLabel
-          index="07 / 07"
-          name={t.contact.sectionName}
-          titleLines={t.contact.titleLines}
-          accentLast
-          subtitle={t.contact.subtitle}
-        />
+        {showLabel && (
+          <SectionLabel
+            index={index}
+            name="Контакты"
+            titleLines={["Обсудим ваш", "следующий проект."]}
+            accentLast
+            subtitle="Расскажите о вашей задаче — менеджер свяжется в течение одного рабочего дня. Самый быстрый канал — WhatsApp."
+          />
+        )}
 
-        {/* Action chips: WhatsApp / Phone / Email */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -92,33 +68,12 @@ export default function Contact() {
           transition={{ duration: 0.8 }}
           className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/10 border border-white/10 mb-12"
         >
-          <ActionCard
-            icon={MessageCircle}
-            label={t.contact.info.whatsappLabel}
-            value={COMPANY.phoneDisplay}
-            sub={t.contact.info.whatsappValue}
-            href={defaultWhatsappUrl(lang)}
-            accent="green"
-            external
-          />
-          <ActionCard
-            icon={Phone}
-            label={t.contact.info.phoneLabel}
-            value={COMPANY.phoneDisplay}
-            sub={t.contact.info.hoursValue}
-            href={TEL_HREF}
-          />
-          <ActionCard
-            icon={Mail}
-            label={t.contact.info.emailLabel}
-            value={COMPANY.email}
-            sub={t.common.emailUs}
-            href={MAIL_HREF}
-          />
+          <ActionCard icon={MessageCircle} label="WhatsApp" value={COMPANY.phoneDisplay} sub="Чат · 24/7" href={defaultWhatsappUrl()} accent="green" external />
+          <ActionCard icon={Phone} label="Телефон" value={COMPANY.phoneDisplay} sub="Пн–Сб · 09:00–19:00" href={TEL_HREF} />
+          <ActionCard icon={Mail} label="Email" value={COMPANY.email} sub="Написать" href={MAIL_HREF} />
         </motion.div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
-          {/* Form */}
           <motion.form
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -136,44 +91,25 @@ export default function Contact() {
             {!sent ? (
               <div className="space-y-8">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <Field
-                    name="name"
-                    label={t.contact.form.name}
-                    type="text"
-                    error={errors.name}
-                  />
-                  <Field
-                    name="company"
-                    label={t.contact.form.company}
-                    type="text"
-                    error={errors.company}
-                  />
-                  <Field
-                    name="email"
-                    label={t.contact.form.email}
-                    type="email"
-                    error={errors.email}
-                  />
-                  <Field
-                    name="phone"
-                    label={t.contact.form.phone}
-                    type="tel"
-                    optional
-                  />
+                  <Field name="name" label="ФИО" type="text" error={errors.name} />
+                  <Field name="company" label="Компания" type="text" error={errors.company} />
+                  <Field name="email" label="Рабочий email" type="email" error={errors.email} />
+                  <Field name="phone" label="Телефон" type="tel" optional />
                 </div>
 
                 <Field
                   name="message"
-                  label={t.contact.form.message}
+                  label="Описание запроса"
                   type="textarea"
-                  placeholder={t.contact.form.placeholder}
+                  placeholder="Опишите задачу, нужные позиции и сроки…"
                   error={errors.message}
+                  defaultValue={prefillMessage}
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-2">
                   <span className="display-mono text-steel-500 inline-flex items-center gap-2">
                     <Clock size={12} className="text-cyan-400" />
-                    {t.contact.form.respond}
+                    Отвечаем в течение 1 рабочего дня
                   </span>
                   <button
                     type="submit"
@@ -181,11 +117,8 @@ export default function Contact() {
                     className="btn btn-primary group disabled:opacity-60 !bg-[#25D366] !border-[#25D366] hover:!bg-[#1ebe5d] hover:!border-[#1ebe5d] !text-white"
                   >
                     <WhatsAppGlyph />
-                    {busy ? t.contact.form.sending : t.contact.form.send}
-                    <ArrowUpRight
-                      size={14}
-                      className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
-                    />
+                    {busy ? "Открываем WhatsApp…" : "Отправить в WhatsApp"}
+                    <ArrowUpRight size={14} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                   </button>
                 </div>
               </div>
@@ -199,23 +132,14 @@ export default function Contact() {
                 <div className="w-14 h-14 rounded-full bg-[#25D366]/15 flex items-center justify-center text-[#25D366]">
                   <WhatsAppGlyph large />
                 </div>
-                <div className="display-mono text-cyan-400">
-                  / WhatsApp
-                </div>
-                <h3 className="font-display text-3xl md:text-4xl text-white tracking-tightest">
-                  {t.contact.form.thanksTitle}
-                </h3>
+                <div className="display-mono text-cyan-400">/ WhatsApp</div>
+                <h3 className="font-display text-3xl md:text-4xl text-white tracking-tightest">Сообщение готово.</h3>
                 <p className="text-silver-400 max-w-md">
-                  {t.contact.form.thanksBody}
+                  Откроется WhatsApp с заполненной заявкой. Ответим в течение одного рабочего дня.
                 </p>
                 {lastUrl && (
-                  <a
-                    href={lastUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn-ghost mt-2"
-                  >
-                    {t.contact.form.openAgain}
+                  <a href={lastUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ghost mt-2">
+                    Открыть WhatsApp снова
                     <ArrowUpRight size={14} />
                   </a>
                 )}
@@ -223,36 +147,13 @@ export default function Contact() {
             )}
           </motion.form>
 
-          {/* Info column */}
           <div className="lg:col-span-5 flex flex-col gap-8">
             <div className="grid grid-cols-1 gap-px bg-white/10 border border-white/10">
-              <InfoRow
-                icon={Building2}
-                label={t.contact.info.hqLabel}
-                value={t.contact.info.hqValue}
-              />
-              <InfoRow
-                icon={MapPin}
-                label={t.contact.info.addressLabel}
-                value={addressValue}
-              />
-              <InfoRow
-                icon={Phone}
-                label={t.contact.info.phoneLabel}
-                value={COMPANY.phoneDisplay}
-                href={TEL_HREF}
-              />
-              <InfoRow
-                icon={Mail}
-                label={t.contact.info.emailLabel}
-                value={COMPANY.email}
-                href={MAIL_HREF}
-              />
-              <InfoRow
-                icon={Clock}
-                label={t.contact.info.hoursLabel}
-                value={t.contact.info.hoursValue}
-              />
+              <InfoRow icon={Building2} label="Главный офис" value="ELECTROCITY — Атырау" />
+              <InfoRow icon={MapPin} label="Адрес" value={COMPANY.address} />
+              <InfoRow icon={Phone} label="Телефон" value={COMPANY.phoneDisplay} href={TEL_HREF} />
+              <InfoRow icon={Mail} label="Email" value={COMPANY.email} href={MAIL_HREF} />
+              <InfoRow icon={Clock} label="Часы работы" value="Пн–Сб · 09:00–19:00" />
             </div>
 
             <GoogleMap />
@@ -278,54 +179,41 @@ function ActionCard({ icon: Icon, label, value, sub, href, accent, external }) {
       <div className="flex items-center gap-5 min-w-0">
         <div
           className={`shrink-0 w-12 h-12 border flex items-center justify-center transition-colors ${
-            isWa
-              ? "border-[#25D366]/40 text-[#25D366] group-hover:border-[#25D366]"
-              : "border-white/15 text-silver-400 group-hover:border-cyan-400 group-hover:text-cyan-400"
+            isWa ? "border-[#25D366]/40 text-[#25D366] group-hover:border-[#25D366]" : "border-white/15 text-silver-400 group-hover:border-cyan-400 group-hover:text-cyan-400"
           }`}
         >
           <Icon size={20} />
         </div>
         <div className="min-w-0">
           <div className="display-mono text-cyan-400 mb-1">/ {label}</div>
-          <div className="font-display text-xl md:text-2xl text-white tracking-tightest truncate">
-            {value}
-          </div>
+          <div className="font-display text-xl md:text-2xl text-white tracking-tightest truncate">{value}</div>
           <div className="text-xs text-steel-500 mt-1 truncate">{sub}</div>
         </div>
       </div>
       <ArrowUpRight
         size={18}
-        className={`shrink-0 transition-all duration-500 ${
-          isWa
-            ? "text-[#25D366] group-hover:rotate-45"
-            : "text-steel-500 group-hover:text-cyan-400 group-hover:rotate-45"
-        }`}
+        className={`shrink-0 transition-all duration-500 ${isWa ? "text-[#25D366] group-hover:rotate-45" : "text-steel-500 group-hover:text-cyan-400 group-hover:rotate-45"}`}
       />
     </motion.a>
   );
 }
 
-function Field({ name, label, type, placeholder, error, optional }) {
+function Field({ name, label, type, placeholder, error, optional, defaultValue }) {
   const labelText = optional ? `${label} (·)` : label;
   return (
     <label className="block group">
       <span className="display-mono mb-3 block flex items-center justify-between">
         <span>{labelText}</span>
-        {error && (
-          <span className="text-[10px] text-red-400 normal-case tracking-normal">
-            {error}
-          </span>
-        )}
+        {error && <span className="text-[10px] text-red-400 normal-case tracking-normal">{error}</span>}
       </span>
       {type === "textarea" ? (
         <textarea
           name={name}
           rows={4}
           placeholder={placeholder || "—"}
+          defaultValue={defaultValue}
           className={`w-full bg-transparent border-b outline-none py-3 text-white text-base resize-none transition-colors placeholder:text-steel-700 ${
-            error
-              ? "border-red-400/60 focus:border-red-400"
-              : "border-white/15 focus:border-cyan-400"
+            error ? "border-red-400/60 focus:border-red-400" : "border-white/15 focus:border-cyan-400"
           }`}
         />
       ) : (
@@ -334,21 +222,9 @@ function Field({ name, label, type, placeholder, error, optional }) {
           name={name}
           placeholder="—"
           inputMode={type === "email" ? "email" : type === "tel" ? "tel" : undefined}
-          autoComplete={
-            name === "email"
-              ? "email"
-              : name === "phone"
-              ? "tel"
-              : name === "name"
-              ? "name"
-              : name === "company"
-              ? "organization"
-              : undefined
-          }
+          autoComplete={name === "email" ? "email" : name === "phone" ? "tel" : name === "name" ? "name" : name === "company" ? "organization" : undefined}
           className={`w-full bg-transparent border-b outline-none py-3 text-white text-base transition-colors placeholder:text-steel-700 ${
-            error
-              ? "border-red-400/60 focus:border-red-400"
-              : "border-white/15 focus:border-cyan-400"
+            error ? "border-red-400/60 focus:border-red-400" : "border-white/15 focus:border-cyan-400"
           }`}
         />
       )}
@@ -360,35 +236,23 @@ function InfoRow({ icon: Icon, label, value, href }) {
   const inner = (
     <>
       <div className="mt-1 w-9 h-9 border border-white/15 flex items-center justify-center group-hover:border-cyan-400 transition-colors shrink-0">
-        <Icon
-          size={16}
-          className="text-silver-400 group-hover:text-cyan-400 transition-colors"
-        />
+        <Icon size={16} className="text-silver-400 group-hover:text-cyan-400 transition-colors" />
       </div>
       <div className="min-w-0">
         <div className="display-mono mb-1">{label}</div>
-        <div className="text-white text-sm md:text-base break-words">
-          {value}
-        </div>
+        <div className="text-white text-sm md:text-base break-words">{value}</div>
       </div>
     </>
   );
 
   if (href) {
     return (
-      <a
-        href={href}
-        className="bg-graphite-900 p-5 md:p-6 flex items-start gap-4 hover:bg-graphite-800 transition-colors group"
-      >
+      <a href={href} className="bg-graphite-900 p-5 md:p-6 flex items-start gap-4 hover:bg-graphite-800 transition-colors group">
         {inner}
       </a>
     );
   }
-  return (
-    <div className="bg-graphite-900 p-5 md:p-6 flex items-start gap-4 hover:bg-graphite-800 transition-colors group">
-      {inner}
-    </div>
-  );
+  return <div className="bg-graphite-900 p-5 md:p-6 flex items-start gap-4 hover:bg-graphite-800 transition-colors group">{inner}</div>;
 }
 
 function WhatsAppGlyph({ large }) {

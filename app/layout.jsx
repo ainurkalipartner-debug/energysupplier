@@ -1,6 +1,5 @@
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import Providers from "@/components/Providers";
 
 const inter = Inter({
   subsets: ["latin", "latin-ext", "cyrillic", "cyrillic-ext"],
@@ -16,73 +15,60 @@ const jetbrains = JetBrains_Mono({
   display: "swap",
 });
 
+// NOTE: electrocity.kz is a placeholder domain — swap for the real one before launch.
+const SITE_URL = "https://electrocity.kz";
+
 export const metadata = {
-  metadataBase: new URL("https://energysupplier.kz"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default:
-      "Energy Supplier — Промышленные поставки электрооборудования | Атырау, Казахстан",
-    template: "%s · Energy Supplier",
+      "ELECTROCITY — поставка электрооборудования и кабельной продукции | Атырау, Казахстан",
+    template: "%s · ELECTROCITY",
   },
   description:
-    "Energy Supplier — поставки промышленного электрооборудования, силовых кабелей, распредустройств и инженерных решений для энергетики, нефтегаза, строительства и инфраструктуры. Атырау, Казахстан. WhatsApp: +7 707 040 9660.",
+    "ELECTROCITY — поставки электрооборудования, силовых кабелей, распредустройств, автоматизации и инженерных решений по всему Казахстану. Более 4500 позиций в каталоге. Атырау, ул. Махамбета, 122. WhatsApp: +7 707 040 9660.",
   keywords: [
     "электрооборудование Казахстан",
     "поставка электрооборудования Атырау",
-    "силовые кабели Атырау",
+    "силовые кабели",
     "распределительные устройства",
-    "промышленная автоматизация",
-    "электрические системы нефтегаз",
-    "промышленное освещение",
-    "трансформаторы",
-    "энергетика Казахстан",
-    "Energy Supplier Атырау",
+    "изоляторы и линейная арматура",
+    "траверсы для опор ЛЭП",
+    "кабельные муфты",
+    "трансформаторы ТМГ",
+    "автоматические выключатели",
+    "ELECTROCITY Атырау",
     "электр жабдықтары Қазақстан",
-    "Атырау электр жабдықтарын жеткізу",
-    "қуат кабельдері",
-    "өнеркәсіптік автоматтандыру",
-    "таратқыш құрылғылар",
-    "өнеркәсіптік жарықтандыру",
-    "мұнай-газ электр жүйелері",
     "industrial electrical equipment Kazakhstan",
-    "power cables Atyrau",
-    "switchgear supplier",
-    "oil and gas electrical",
   ],
-  authors: [{ name: "Energy Supplier" }],
-  creator: "Energy Supplier",
-  publisher: "Energy Supplier",
+  authors: [{ name: "ELECTROCITY" }],
+  creator: "ELECTROCITY",
+  publisher: "ELECTROCITY",
   openGraph: {
-    title:
-      "Energy Supplier — Промышленные поставки электрооборудования в Казахстане",
+    title: "ELECTROCITY — поставки электрооборудования в Казахстане",
     description:
-      "Силовые кабели, распредустройства, автоматизация и инженерные решения. Атырау, ул. Махамбета 122. WhatsApp +7 707 040 9660.",
-    url: "https://energysupplier.kz",
-    siteName: "Energy Supplier",
+      "Электрооборудование, кабели, распредустройства и инженерные решения. Атырау, ул. Махамбета, 122. WhatsApp +7 707 040 9660.",
+    url: SITE_URL,
+    siteName: "ELECTROCITY",
     type: "website",
     locale: "ru_KZ",
-    alternateLocale: ["kk_KZ"],
     images: [
       {
-        url: "/logo.png",
-        width: 500,
-        height: 500,
-        alt: "Energy Supplier",
+        url: "/logo-full.png",
+        width: 1146,
+        height: 680,
+        alt: "ELECTROCITY",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Energy Supplier — Industrial Power, Engineered.",
-    description:
-      "Поставки электрооборудования промышленного класса. Атырау, Казахстан.",
-    images: ["/logo.png"],
+    title: "ELECTROCITY — Powering Tomorrow. Connecting Everywhere.",
+    description: "Поставки электрооборудования промышленного класса. Атырау, Казахстан.",
+    images: ["/logo-full.png"],
   },
   alternates: {
-    canonical: "https://energysupplier.kz",
-    languages: {
-      "ru-KZ": "https://energysupplier.kz",
-      "kk-KZ": "https://energysupplier.kz",
-    },
+    canonical: SITE_URL,
   },
   robots: {
     index: true,
@@ -100,15 +86,15 @@ export const viewport = {
 const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Organization",
-  name: "Energy Supplier",
-  url: "https://energysupplier.kz",
-  logo: "https://energysupplier.kz/logo.png",
-  email: "info@energysupplier.kz",
+  name: "ELECTROCITY",
+  url: SITE_URL,
+  logo: `${SITE_URL}/logo-full.png`,
+  email: "info@electrocity.kz",
   telephone: "+77070409660",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Makhambet street, 122",
-    addressLocality: "Atyrau",
+    streetAddress: "ул. Махамбета, 122",
+    addressLocality: "Атырау",
     addressCountry: "KZ",
   },
   sameAs: ["https://wa.me/77070409660"],
@@ -116,10 +102,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html
-      lang="ru"
-      className={`${inter.variable} ${jetbrains.variable}`}
-    >
+    <html lang="ru" className={`${inter.variable} ${jetbrains.variable}`}>
       <head>
         <script
           type="application/ld+json"
@@ -127,7 +110,7 @@ export default function RootLayout({ children }) {
         />
       </head>
       <body className="font-sans bg-graphite-900 text-silver-300 antialiased">
-        <Providers>{children}</Providers>
+        {children}
       </body>
     </html>
   );

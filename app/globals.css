@@ -458,3 +458,51 @@ html {
   background-size: 200% 100%;
   animation: shimmer 3s linear infinite;
 }
+
+/* ---- Light surface (catalog / product pages) ---- */
+/* Premium B2B catalogs sit on light surfaces for product-photo contrast and
+   dense-listing readability — dark stays reserved for the marketing shell. */
+.surface-light {
+  background: #f5f7fa;
+  color: #161b22;
+}
+
+.bg-light-grid {
+  background-image: linear-gradient(to right, rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.card-light {
+  background: #ffffff;
+  border: 1px solid #e3e7ee;
+  transition: border-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+}
+.card-light:hover {
+  border-color: rgba(37, 99, 235, 0.4);
+  box-shadow: 0 16px 40px -12px rgba(15, 23, 42, 0.12);
+}
+
+.chip-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.9rem;
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  border: 1px solid #dde2ea;
+  color: #475066;
+  background: #ffffff;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+.chip-light:hover {
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.chip-light.active {
+  background: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+}
